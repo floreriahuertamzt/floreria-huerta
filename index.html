@@ -148,6 +148,7 @@ main article>.add{margin:0 6px 8px;padding:8px 4px;font-size:.85rem}
 .mes div.vc:hover{transform:none;box-shadow:none}
 .dos>div>a{display:block}.op{width:100%}
 .mes>div>div.vc{padding:12px}
+main>article.nuevo{min-height:260px;background:#fffaf5;border:2px dashed #c98d99}.nuevo a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:16px;color:#8f2450;text-decoration:none;font-size:1.3rem;font-weight:700;text-align:center}
 .firma{display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--ink);font-size:1.1rem;letter-spacing:.35em;margin:6px 0 18px}
 .raya{display:flex;align-items:center;gap:14px;letter-spacing:0;color:#c9687f}.raya::before,.raya::after{content:"";width:clamp(70px,18vw,200px);height:1px;background:#c98d99}
 #barra .nombre{align-items:center!important;text-align:center!important}
@@ -298,7 +299,7 @@ const R=[
 ['ramoCorazon','Corazón de gerberas y rosas','Corazón de gerberas y rosas en tonos rosa con nube.']];
 const $=id=>document.getElementById(id);
 let C={},mio=null,refs=[];const hay=()=>Object.keys(C).filter(nombre).length||(mio?1:0);try{C=JSON.parse(localStorage.getItem('carrito'))||{}}catch(e){}
-$('menu').innerHTML=R.map(([f,n])=>`<article><button class="foto" data-ver="${f}" aria-label="Ver ${n}"><img src="img/${f}.webp" alt="${n}" loading="lazy"></button><h2 data-ver="${f}">${n}</h2><button class="add" data-add="${f}">Agregar al carrito</button></article>`).join('');
+$('menu').innerHTML='<article class="nuevo"><a href="#crear"><svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 7v10M7 12h10"/></svg><span>Crear Ramo Personalizado</span></a></article>'+R.map(([f,n])=>`<article><button class="foto" data-ver="${f}" aria-label="Ver ${n}"><img src="img/${f}.webp" alt="${n}" loading="lazy"></button><h2 data-ver="${f}">${n}</h2><button class="add" data-add="${f}">Agregar al carrito</button></article>`).join('');
 const nombre=f=>(R.find(r=>r[0]===f)||[])[1];
 function pintar(){const k=Object.keys(C).filter(nombre);
 const total=k.reduce((s,f)=>s+C[f],0);$('num').textContent=total;$('abrir').setAttribute('aria-label',`Ver carrito, ${total} productos`);
