@@ -365,7 +365,7 @@ x.fillStyle='#f6d8d2';x.fillRect(40,y,170,180);x.drawImage(im,125-w/2,y+90-h/2,w
 x.fillStyle='#5a1735';x.font='30px serif';x.fillText(nombre(f),240,y+80,620);x.font='26px serif';x.fillText('Cantidad: '+C[f],240,y+125)}
 if(mio){x.fillStyle='#8f2450';x.font='bold 32px serif';x.fillText('Ramo personalizado',40,base+40);x.fillStyle='#5a1735';x.font='28px serif';idea.forEach((t,n)=>x.fillText(t,40,base+85+n*38));
 for(let n=0;n<mio.fotos.length;n++){const im=new Image();im.src=mio.fotos[n];await im.decode();const e=Math.min(260/im.width,260/im.height);x.drawImage(im,40+n*280,base+80+idea.length*38,im.width*e,im.height*e)}}
-x.textAlign='center';x.font='bold 30px serif';x.fillText('Total de arreglos: '+k.reduce((s,f)=>s+C[f],0)+(mio?1:0),W/2,base+extra+40);
+x.textAlign='center';x.font='bold 30px serif';x.fillText('Total de arreglos: '+(k.reduce((s,f)=>s+C[f],0)+(mio?1:0)),W/2,base+extra+40);
 x.textAlign='left';x.font='28px serif';lineas.forEach((t,n)=>x.fillText(t,40,base+extra+110+n*40));hojaImg=c.toDataURL('image/png');return c}
 const blob=(c,t)=>new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(),t,.92));
 async function pdf(c){const jpg=new Uint8Array(await(await blob(c,'image/jpeg')).arrayBuffer()),w=595,h=Math.round(595*c.height/c.width),partes=[],pos=[];let len=0;
